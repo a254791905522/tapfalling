@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for Blade Burst: Cut Legends. Understand how your data is handled and your privacy protected.">
+    <title>Privacy Policy – Blade Burst: Cut Legends</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #eee;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 25% 15%, rgba(255, 50, 30, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 75% 85%, rgba(255, 120, 0, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .slash-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .slash-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 1px;
+            top: 40%;
+            left: -50%;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.04), transparent);
+            transform: rotate(-30deg);
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+            animation: sliceIn 0.8s ease-out;
+        }
+
+        @keyframes sliceIn {
+            from {
+                opacity: 0;
+                transform: translateY(-35px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes riseUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ff4422, #ff8800, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header-sub {
+            font-family: 'Orbitron', sans-serif;
+            color: #666;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ff9966;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 24px;
+            border: 1px solid rgba(255, 60, 30, 0.2);
+            border-radius: 30px;
+            background: rgba(255, 60, 30, 0.05);
+        }
+
+        .back-link:hover {
+            color: #ffaa77;
+            border-color: rgba(255, 60, 30, 0.4);
+            box-shadow: 0 0 25px rgba(255, 50, 20, 0.1);
+            transform: translateX(-4px);
+        }
+
+        .content {
+            background: linear-gradient(145deg, rgba(20, 8, 8, 0.95), rgba(30, 12, 12, 0.85));
+            border: 1px solid rgba(255, 60, 30, 0.12);
+            border-radius: 24px;
+            padding: 48px 42px;
+            box-shadow: 0 0 60px rgba(255, 40, 20, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            animation: riseUp 0.8s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.2), transparent);
+        }
+
+        .effective-date {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 38px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 60, 30, 0.08);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .effective-date strong {
+            color: #ff8855;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff6633;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 42px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 60, 30, 0.08);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        p {
+            margin: 16px 0;
+            line-height: 1.85;
+            color: #bbb;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        ul {
+            margin: 16px 0;
+            padding-left: 26px;
+            color: #bbb;
+        }
+
+        li {
+            margin: 12px 0;
+            line-height: 1.85;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        li::marker {
+            color: #ff5533;
+        }
+
+        a {
+            color: #ff7744;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #ffaa77;
+        }
+
+        .accent {
+            color: #ff9966;
+            font-weight: 700;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.1), transparent);
+            margin: 32px 0;
+        }
+
+        .callout {
+            background: rgba(255, 60, 30, 0.04);
+            border-left: 3px solid rgba(255, 60, 30, 0.4);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 24px;
+            margin: 22px 0;
+        }
+
+        .callout p {
+            color: #ccc;
+            margin: 0;
+        }
+
+        .contact-card {
+            background: rgba(255, 60, 30, 0.04);
+            border: 1px solid rgba(255, 60, 30, 0.15);
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 26px;
+            text-align: center;
+        }
+
+        .contact-card p {
+            margin: 8px 0;
+            color: #999;
+        }
+
+        .contact-card .contact-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #ff8855;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-card a {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 55px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 60, 30, 0.06);
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ff7744;
+        }
+
+        footer a:hover {
+            color: #ff9966;
+        }
+
+        footer p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 28px 20px;
+            }
+
+            h2 {
+                font-size: 1rem;
+            }
+
+            p, li {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slash-bg"></div>
+    <div class="container">
+        <header>
+            <h1>Privacy Policy</h1>
+            <p class="header-sub">Blade Burst: Cut Legends</p>
+        </header>
+
+        <a href="index.html" class="back-link">&#8592; Back to Game</a>
+
+        <div class="content">
+            <p class="effective-date"><strong>Effective Date:</strong> March 10, 2026</p>
+
+            <h2>Overview</h2>
+            <p><span class="accent">Blade Burst: Cut Legends</span> ("the App") is developed and published by TITUS SHIKUKU. This Privacy Policy outlines the types of information that may or may not be gathered when you interact with the App, and how such information is managed. By downloading, installing, or using the App, you acknowledge that you have read and agree to the practices described below.</p>
+
+            <div class="divider"></div>
+
+            <h2>Data Collection Practices</h2>
+            <div class="callout">
+                <p><strong>No data is collected by this application.</strong> Blade Burst: Cut Legends does not collect, record, process, or transmit any personal or non-personal data from its users.</p>
+            </div>
+            <p>The App functions entirely offline on your device. No user accounts, logins, or registrations are required. All gameplay data, including high scores and settings, is stored exclusively on your local device and never leaves it.</p>
+
+            <div class="divider"></div>
+
+            <h2>Categories of Data Not Collected</h2>
+            <p>For absolute clarity, the following categories of data are never collected, accessed, or processed by the App:</p>
+            <ul>
+                <li>Personally identifiable information such as your name, email address, mailing address, or telephone number</li>
+                <li>Geolocation data or any form of location tracking</li>
+                <li>Device identifiers, advertising IDs, or hardware serial numbers</li>
+                <li>Usage analytics, session data, or behavioral tracking</li>
+                <li>Photos, camera access, microphone recordings, or media files</li>
+                <li>Financial data, payment credentials, or purchase history</li>
+                <li>Contacts, calendars, or any other personal content stored on your device</li>
+                <li>Health, fitness, or biometric data</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>Third-Party Integrations</h2>
+            <p>Blade Burst: Cut Legends does not embed any third-party advertising SDKs, analytics platforms, social media integrations, or tracking technologies within the App. No data is shared with or transmitted to any third parties through the App.</p>
+            <p>The App is distributed via the Apple App Store. Apple may independently collect certain information as part of the download and installation process in accordance with their own terms. We recommend reviewing <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> for details on their data handling practices.</p>
+
+            <div class="divider"></div>
+
+            <h2>Protection of Minors</h2>
+            <p>Blade Burst: Cut Legends carries an age rating of 4+ and is designed to be enjoyed by users of all ages. Because the App collects no data whatsoever, there is zero risk of inadvertently gathering information from children or minors. Our practices are in compliance with applicable child privacy laws, including the Children's Online Privacy Protection Act (COPPA) and the General Data Protection Regulation (GDPR) provisions concerning minors.</p>
+
+            <div class="divider"></div>
+
+            <h2>Security Measures</h2>
+            <p>Since Blade Burst: Cut Legends does not collect, store, or transmit any user data, the risk of data breaches or unauthorized access is effectively eliminated. All game-related data persists solely on your device's local storage and is fully governed by your device's own security mechanisms, including passcodes, Face ID, or Touch ID.</p>
+
+            <div class="divider"></div>
+
+            <h2>User Rights and Controls</h2>
+            <p>As no personal data is collected, there is no stored information for us to access, modify, export, or delete on your behalf. Nevertheless, you retain full control over the App and your device:</p>
+            <ul>
+                <li>You may uninstall the App at any time to permanently remove all locally stored game data</li>
+                <li>You may manage application permissions through your device's Settings menu</li>
+                <li>You may contact us at any time with questions or concerns regarding privacy</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>Modifications to This Policy</h2>
+            <p>We reserve the right to revise this Privacy Policy at any time. Should any changes be made, the updated policy will be posted on this page with a revised "Effective Date." We encourage you to periodically review this page. Continued use of the App following any revisions constitutes your acceptance of the updated terms.</p>
+
+            <div class="divider"></div>
+
+            <h2>Contact Information</h2>
+            <p>If you have any questions, concerns, or feedback regarding this Privacy Policy or the App's data practices, please reach out to us:</p>
+            <div class="contact-card">
+                <p class="contact-name">TITUS SHIKUKU</p>
+                <p><strong>Email:</strong> <a href="mailto:bob226746@gmail.com">bob226746@gmail.com</a></p>
+                <p>We strive to respond to all inquiries within a reasonable timeframe.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Blade Burst: Cut Legends. All rights reserved.</p>
+            <p><a href="index.html">Back to Game</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>

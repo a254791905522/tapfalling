@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blade Burst: Cut Legends – Slash flying cross, build insane combos, and become the ultimate blade master. Free on the App Store.">
+    <title>Blade Burst: Cut Legends | Master the Blade</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #eee;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 30% 10%, rgba(255, 50, 30, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 90%, rgba(255, 120, 0, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(200, 0, 0, 0.04) 0%, transparent 60%);
+            z-index: 0;
+        }
+
+        .slash-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .slash-bg::before,
+        .slash-bg::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.04), transparent);
+            transform: rotate(-35deg);
+        }
+
+        .slash-bg::before {
+            width: 200%;
+            height: 2px;
+            top: 30%;
+            left: -50%;
+        }
+
+        .slash-bg::after {
+            width: 200%;
+            height: 1px;
+            top: 65%;
+            left: -50%;
+            background: linear-gradient(90deg, transparent, rgba(255, 150, 0, 0.05), transparent);
+            transform: rotate(-25deg);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: sliceIn 0.8s ease-out;
+        }
+
+        @keyframes sliceIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes riseUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(255, 60, 30, 0.3), 0 10px 40px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 60, 30, 0.5), 0 10px 40px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .game-icon {
+            width: 130px;
+            height: 130px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #1a0505, #3d0a0a, #5c1010);
+            border: 3px solid rgba(255, 60, 30, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.03) 50%, transparent 60%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-50%); }
+            50% { transform: translateX(50%); }
+        }
+
+        .blade-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 0 10px rgba(255, 60, 30, 0.5));
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ff4422, #ff8800, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #888;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 60, 30, 0.08);
+            border: 1px solid rgba(255, 60, 30, 0.25);
+            border-radius: 20px;
+            padding: 7px 18px;
+            font-size: 0.9rem;
+            color: #ff9966;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, rgba(20, 8, 8, 0.95), rgba(30, 12, 12, 0.85));
+            border: 1px solid rgba(255, 60, 30, 0.15);
+            border-radius: 24px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 80px rgba(255, 40, 20, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            animation: riseUp 0.8s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 50, 20, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.3), transparent);
+        }
+
+        .hero h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #ff6633;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .description p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #bbb;
+            margin-bottom: 18px;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 45px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(20, 8, 8, 0.95), rgba(30, 15, 12, 0.9));
+            border: 1px solid rgba(255, 60, 30, 0.12);
+            border-radius: 18px;
+            padding: 28px 22px;
+            text-align: center;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 60, 30, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 60, 30, 0.35);
+            box-shadow: 0 15px 50px rgba(255, 40, 20, 0.12);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff8855;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 40px;
+            animation: riseUp 0.8s ease-out 0.4s both;
+        }
+
+        .info-item {
+            background: rgba(20, 8, 8, 0.85);
+            border: 1px solid rgba(255, 60, 30, 0.1);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-item .label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .info-item .value {
+            font-size: 1.1rem;
+            color: #ff9966;
+            font-weight: 700;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+            animation: riseUp 0.8s ease-out 0.5s both;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #cc2200 0%, #ff4422 50%, #ff6600 100%);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 18px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 40px rgba(255, 50, 20, 0.3), 0 6px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px rgba(255, 50, 20, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #dd3311 0%, #ff5533 50%, #ff7711 100%);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .download-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 60, 30, 0.08);
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ff7744;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ff9966;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+                letter-spacing: 2px;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+                letter-spacing: 1px;
+            }
+
+            .description p {
+                font-size: 1.05rem;
+            }
+
+            .download-btn {
+                font-size: 0.95rem;
+                padding: 16px 36px;
+            }
+
+            .game-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .blade-icon {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slash-bg"></div>
+    <div class="container">
+        <header>
+            <div class="game-icon">
+                <span class="blade-icon">&#9876;</span>
+            </div>
+            <h1>Blade Burst</h1>
+            <p class="subtitle">Cut Legends</p>
+            <div class="badges">
+                <span class="badge">&#9876; Slash Action</span>
+                <span class="badge">&#127918; Puzzle</span>
+                <span class="badge">&#128241; iPhone & iPad</span>
+                <span class="badge">&#11088; Ages 4+</span>
+                <span class="badge">&#128293; Free to Play</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h2>Master the Blade</h2>
+            <div class="description">
+                <p><strong>Blade Burst: Cut Legends</strong> is an adrenaline-pumping cross-slicing game where speed, precision, and razor-sharp reflexes determine your destiny. Slash through flying crosses, build incredible combos, and rise to become the ultimate blade master in this action-packed experience.</p>
+
+                <p>The concept is simple yet fiercely addictive: swipe your finger across the screen to slice flying objects with surgical precision. But beware of the bombs! One wrong slash and you lose a life. Build up your combo meter to unleash the legendary Blade Burst and watch as everything on screen is obliterated in a spectacular display of destruction.</p>
+
+                <p>Every round pushes you to the edge. Objects fly faster, bombs appear more frequently, and only the sharpest reflexes will keep you alive. Whether you have thirty seconds or thirty minutes, Blade Burst delivers instant, heart-pounding excitement that keeps you coming back for one more slice.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <span class="feature-icon">&#9876;</span>
+                    <h3>Slash & Slice</h3>
+                    <p>Swipe with precision to cut through flying crosses. Every slash counts toward your legendary combo streak.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">&#128163;</span>
+                    <h3>Dodge Bombs</h3>
+                    <p>Stay alert and avoid explosive traps. One wrong move costs you a life. Quick thinking is your best weapon.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">&#128293;</span>
+                    <h3>Blade Burst</h3>
+                    <p>Build massive combos to unleash the devastating Blade Burst. Watch everything explode in a spectacular chain reaction.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">&#127942;</span>
+                    <h3>Rise to Legend</h3>
+                    <p>Challenge yourself to beat your high score. Every session sharpens your reflexes and pushes you closer to legend status.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="label">Price</div>
+                <div class="value">Free</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Category</div>
+                <div class="value">Puzzle</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Size</div>
+                <div class="value">10.8 MB</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Compatibility</div>
+                <div class="value">iOS 16.0+</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Age Rating</div>
+                <div class="value">4+</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Language</div>
+                <div class="value">English</div>
+            </div>
+        </div>
+
+        <section class="cta-section">
+            <a href="https://apps.apple.com/us/app/blade-burst-cut-legends/id6760304390?uo=4" class="download-btn" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                </svg>
+                Download Free
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Blade Burst: Cut Legends. All rights reserved.</p>
+            <p><a href="privacy.html">Privacy Policy</a> &middot; <a href="mailto:bob226746@gmail.com">Contact Us</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>
